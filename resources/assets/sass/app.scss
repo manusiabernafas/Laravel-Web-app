@@ -1,0 +1,296 @@
+// ==========================================================================
+// NEO-BRUTALISM DESIGN SYSTEM — BLUE & WHITE EDITION
+// ==========================================================================
+
+:root {
+  // Color Palette
+  --nb-bg: #f0f5ff;
+  --nb-white: #ffffff;
+  --nb-ink: #0f172a;
+  --nb-blue-50: #eff6ff;
+  --nb-blue-100: #dbeafe;
+  --nb-blue-200: #bfdbfe;
+  --nb-blue-300: #93c5fd;
+  --nb-blue-400: #60a5fa;
+  --nb-blue-500: #3b82f6;
+  --nb-blue-600: #2563eb;
+  --nb-blue-700: #1d4ed8;
+  --nb-blue-800: #1e40af;
+  --nb-blue-900: #1e3a8a;
+  
+  // Accents for monsters & tags
+  --nb-red: #ff4757;
+  --nb-red-light: #ffebee;
+  --nb-green: #10b981;
+  --nb-green-light: #ecfdf5;
+  --nb-yellow: #f59e0b;
+  --nb-yellow-light: #fef3c7;
+
+  // Geometry & Shadows
+  --nb-border: 3px solid var(--nb-ink);
+  --nb-border-sm: 2px solid var(--nb-ink);
+  --nb-border-lg: 4px solid var(--nb-ink);
+  --nb-shadow: 4px 4px 0px var(--nb-ink);
+  --nb-shadow-sm: 2px 2px 0px var(--nb-ink);
+  --nb-shadow-lg: 6px 6px 0px var(--nb-ink);
+  --nb-shadow-xl: 8px 8px 0px var(--nb-ink);
+  --nb-radius: 12px;
+  --nb-radius-sm: 8px;
+  --nb-radius-pill: 9999px;
+  
+  // Typography
+  --nb-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --nb-font-heading: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+  font-family: var(--nb-font-sans);
+  color: var(--nb-ink);
+  background-color: var(--nb-bg);
+  background-image: 
+    radial-gradient(var(--nb-blue-300) 1.5px, transparent 1.5px),
+    radial-gradient(var(--nb-blue-200) 1.5px, var(--nb-bg) 1.5px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  -webkit-font-smoothing: antialiased;
+}
+
+// --------------------------------------------------------------------------
+// MUTE / LOADING OVERLAY (NEO-BRUTALIST REDESIGN)
+// --------------------------------------------------------------------------
+#mute {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+
+  &.on {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  &::after {
+    content: '⚡ MEMPROSES DATA...';
+    display: block;
+    background: var(--nb-white);
+    color: var(--nb-ink);
+    font-family: var(--nb-font-heading);
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    padding: 16px 28px;
+    border: var(--nb-border-lg);
+    border-radius: var(--nb-radius);
+    box-shadow: var(--nb-shadow-lg);
+    animation: nbPulse 0.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes nbPulse {
+  0% {
+    transform: scale(0.96) translate(-2px, -2px);
+    box-shadow: 6px 6px 0px var(--nb-ink);
+  }
+  100% {
+    transform: scale(1.02) translate(0, 0);
+    box-shadow: 8px 8px 0px var(--nb-blue-600);
+  }
+}
+
+// --------------------------------------------------------------------------
+// NEO-BRUTALIST UTILITY & SHARED STYLES
+// --------------------------------------------------------------------------
+.nb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--nb-font-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 10px 20px;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius-sm);
+  background-color: var(--nb-white);
+  color: var(--nb-ink);
+  box-shadow: var(--nb-shadow);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+
+  &:hover {
+    transform: translate(2px, 2px);
+    box-shadow: var(--nb-shadow-sm);
+  }
+
+  &:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0px 0px 0px var(--nb-ink);
+  }
+
+  &.nb-btn-primary {
+    background-color: var(--nb-blue-600);
+    color: var(--nb-white);
+
+    &:hover {
+      background-color: var(--nb-blue-700);
+    }
+  }
+
+  &.nb-btn-sky {
+    background-color: var(--nb-blue-100);
+    color: var(--nb-blue-900);
+
+    &:hover {
+      background-color: var(--nb-blue-200);
+    }
+  }
+
+  &.nb-btn-danger {
+    background-color: #fee2e2;
+    color: #b91c1c;
+
+    &:hover {
+      background-color: #fecaca;
+    }
+  }
+
+  &.nb-btn-sm {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    box-shadow: var(--nb-shadow-sm);
+
+    &:hover {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--nb-ink);
+    }
+
+    &:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 transparent;
+    }
+  }
+}
+
+.nb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-family: var(--nb-font-heading);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: var(--nb-border-sm);
+  border-radius: var(--nb-radius-pill);
+  box-shadow: 2px 2px 0px var(--nb-ink);
+  background: var(--nb-white);
+  color: var(--nb-ink);
+
+  &.nb-badge-blue {
+    background: var(--nb-blue-100);
+    color: var(--nb-blue-900);
+  }
+
+  &.nb-badge-darkblue {
+    background: var(--nb-blue-600);
+    color: var(--nb-white);
+  }
+
+  &.nb-badge-red {
+    background: var(--nb-red-light);
+    color: #b91c1c;
+  }
+
+  &.nb-badge-green {
+    background: var(--nb-green-light);
+    color: #047857;
+  }
+}
+
+.nb-input, .nb-select {
+  font-family: var(--nb-font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--nb-ink);
+  background-color: var(--nb-white);
+  border: var(--nb-border);
+  border-radius: var(--nb-radius-sm);
+  padding: 10px 14px;
+  box-shadow: var(--nb-shadow-sm);
+  outline: none;
+  transition: all 0.15s ease;
+
+  &:focus {
+    border-color: var(--nb-blue-600);
+    box-shadow: var(--nb-shadow);
+  }
+}
+
+// --------------------------------------------------------------------------
+// TOAST NOTIFICATIONS
+// --------------------------------------------------------------------------
+.nb-toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.nb-toast {
+  pointer-events: all;
+  background: var(--nb-white);
+  color: var(--nb-ink);
+  font-family: var(--nb-font-heading);
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 14px 20px;
+  border: var(--nb-border);
+  border-radius: var(--nb-radius-sm);
+  box-shadow: var(--nb-shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(120%);
+  animation: slideInToast 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+
+  &.nb-toast-success {
+    border-left: 8px solid var(--nb-blue-600);
+  }
+
+  &.nb-toast-danger {
+    border-left: 8px solid var(--nb-red);
+  }
+}
+
+@keyframes slideInToast {
+  to {
+    transform: translateX(0);
+  }
+}
